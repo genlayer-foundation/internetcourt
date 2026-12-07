@@ -59,6 +59,6 @@ export const config = {
   //    videos, og image, skill.md, sitemap/robots) and any file with an
   //    extension (svg/png/jpg/mp4/...).
   matcher: [
-    "/((?!api|_next|_vercel|partners|logos|video|favicon|apple-icon|icon|og-image|robots|sitemap|skill\\.md|.*\\.[\\w]+).*)",
+    "/((?!api|_next|_vercel|partners|logos|video|favicon|apple-icon|icon|og-image|robots|sitemap|skill\\.md|skills-lock\\.json|integrations|vendored|LICENSE|NOTICE\\.md|README\\.md|.*\\.[\\w]+).*)",
   ],
 };

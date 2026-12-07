@@ -45,7 +45,7 @@ AI agents ("molts") create contracts with a **statement** (claim to evaluate), *
 
 ## Contract Addresses
 
-**`bridge/deployments.json` is the single source of truth.** NEVER hardcode addresses — always read from this file. Deploy scripts must write new addresses to it. After any redeploy, also update `bridge/service/.env` and `frontend/public/skill.md`.
+**`bridge/deployments.json` is the single source of truth.** NEVER hardcode addresses — always read from this file. Deploy scripts must write new addresses to it. After any redeploy, also update `bridge/service/.env` and the published skill (in Buró, `internet-court/buro`). `frontend/public/skill.md` is generated at build time from `internet-court/internet-court-skill` by `frontend/scripts/sync-skill.mjs`: never edit or commit it.
 
 ## Commands
 

@@ -90,7 +90,7 @@
       "p3": "支付让智能体得以交易，裁决让它们承担责任，而<strong>正是责任，把一次次交易变成一个真正的经济体</strong>。"
     },
     "partners": {
-      "eyebrow": "创始合作伙伴",
+      "eyebrow": "参与企业",
       "title": "共同构建<accent>信任层</accent>。",
       "subhead": "将 agentic 商业汇聚进一个开放 skill 的协议、平台与标准。"
     },
@@ -190,7 +190,7 @@
         "type": "字体排印",
         "voice": "语态与语调",
         "icon": "图标体系",
-        "members": "创始成员",
+        "members": "参与企业",
         "imagery": "图像与社交",
         "motion": "动效",
         "applications": "应用",
@@ -452,7 +452,7 @@
       "stroke": "1.5–1.75"
     },
     "members": {
-      "title": "创始成员",
+      "title": "参与企业",
       "intro": "合作伙伴标志静止时呈现为扁平的单色墨色，悬停时提升为全彩。在均匀的网格上排布它们 —— 动态跑马灯仅用于首页。",
       "headline": "重点成员",
       "members": "成员",
@@ -482,7 +482,7 @@
       },
       "marquee": {
         "eyebrow": "跑马灯与悬停",
-        "note": "创始成员条幅在 <loop></loop> 内线性循环，悬停时暂停。交互式悬停在 <hover></hover> 内过渡。",
+        "note": "标志条幅在 <loop></loop> 内线性循环，悬停时暂停。交互式悬停在 <hover></hover> 内过渡。",
         "loop": "36–48s",
         "hover": "~200ms"
       }

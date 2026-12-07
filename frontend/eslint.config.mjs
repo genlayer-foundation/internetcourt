@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party skill package synced at build time (scripts/sync-skill.mjs).
+    "public/integrations/**",
+    "public/vendored/**",
   ]),
 ]);
 

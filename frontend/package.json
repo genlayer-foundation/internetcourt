@@ -4,12 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "prebuild": "node scripts/translate.mjs && node scripts/translate-blog.mjs",
+    "prebuild": "node scripts/sync-skill.mjs && node scripts/translate.mjs && node scripts/translate-blog.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "translate": "node scripts/translate.mjs",
-    "translate:blog": "node scripts/translate-blog.mjs"
+    "translate:blog": "node scripts/translate-blog.mjs",
+    "predev": "node scripts/sync-skill.mjs --soft",
+    "sync:skill": "node scripts/sync-skill.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.105.0",

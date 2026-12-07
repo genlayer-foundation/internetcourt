@@ -14,6 +14,8 @@ export type BlogPost = {
   updated?: string;
   author?: string;
   draft?: boolean;
+  /** True when the post embeds a <Livestream> card (it has a replay to watch). */
+  livestream: boolean;
   content: string;
 };
 
@@ -100,6 +102,7 @@ export function getPostBySlug(
     updated: typeof data.updated === "string" ? data.updated : undefined,
     author: typeof data.author === "string" ? data.author : undefined,
     draft: data.draft === true,
+    livestream: content.includes("<Livestream"),
     content,
   };
 }
@@ -109,7 +112,7 @@ export const HOMEPAGE_POSTS: string[] = [
   "internet-court-agentic-commerce",
   "press-release",
   "internet-court-use-cases",
-  "launch-video",
+  "internet-court-future",
 ];
 
 export function getHomepagePosts(locale: string = DEFAULT_LOCALE): BlogPost[] {

@@ -90,7 +90,7 @@
       "p3": "Payments let agents transact. Adjudication makes them accountable, and <strong>accountability is what turns transactions into a real economy</strong>."
     },
     "partners": {
-      "eyebrow": "Founding Partners",
+      "eyebrow": "Participating Companies",
       "title": "Building the <accent>trust layer</accent> together.",
       "subhead": "The protocols, platforms and standards bringing agentic commerce into a single open skill."
     },
@@ -190,7 +190,7 @@
         "type": "Typography",
         "voice": "Voice & tone",
         "icon": "Iconography",
-        "members": "Founding members",
+        "members": "Participating companies",
         "imagery": "Imagery & social",
         "motion": "Motion",
         "applications": "Applications",
@@ -452,7 +452,7 @@
       "stroke": "1.5–1.75"
     },
     "members": {
-      "title": "Founding members",
+      "title": "Participating companies",
       "intro": "Partner logos render in a flat monochrome ink at rest and lift to full color on hover. Lay them out on an even grid — the animated marquee is a homepage-only treatment.",
       "headline": "Headline members",
       "members": "Members",
@@ -482,7 +482,7 @@
       },
       "marquee": {
         "eyebrow": "Marquee & hover",
-        "note": "Founding-member strips loop linearly over <loop></loop>, pausing on hover. Interactive hovers transition in <hover></hover>.",
+        "note": "Logo strips loop linearly over <loop></loop>, pausing on hover. Interactive hovers transition in <hover></hover>.",
         "loop": "36–48s",
         "hover": "~200ms"
       }
