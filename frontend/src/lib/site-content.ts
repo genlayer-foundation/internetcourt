@@ -76,6 +76,15 @@ export const FOUNDING_MEMBERS_PRIMARY: Partner[] = [
   // The asset therefore sets the wordmark in Blocksee's own navy (#0E0B3D,
   // the same colour as the inner hexagon) and keeps the default treatment.
   { name: "Blocksee", src: "/partners/blocksee.svg" },
+  // Primus publishes no logo file, so this is the header logo component of
+  // primuslabs.xyz with its path data copied verbatim (mark and wordmark side
+  // by side, 5px gap as in their CSS). That component takes its colours as
+  // props; the asset uses Primus's own #101010 ink with the white glyph. Their
+  // #FD4C00 orange greys out paler than every row-1 neighbour, and the mark is
+  // a solid square with a white glyph cut into it, so brightness(0) would
+  // collapse it into a blob (the Starknet/Anoma case). Default grayscale
+  // treatment. Replace with an official file when Primus provides one.
+  { name: "Primus", src: "/partners/primus.svg" },
 ];
 
 /**
@@ -126,7 +135,7 @@ const PARTNERS_BY_NAME: Record<string, Partner> = Object.fromEntries(
 
 /**
  * Founding members in reading order (left to right, top to bottom), grouped
- * as the Figma rows (15 / 10 / 8). PartnerGrid itself wraps them 6 per row
+ * as the Figma rows (16 / 10 / 8). PartnerGrid itself wraps them 6 per row
  * on desktop and 3 on mobile, centering any trailing partial row.
  * `gridHeight` is the logo's height within a 40px-tall Figma cell:
  * PartnerGrid multiplies it by a single
@@ -135,7 +144,7 @@ const PARTNERS_BY_NAME: Record<string, Partner> = Object.fromEntries(
  */
 export const FOUNDING_MEMBERS_GRID: Partner[] = (
   [
-    // Row 1 (15)
+    // Row 1 (16)
     ["GenLayer", 24],
     ["MetaMask", 22],
     ["OKX", 14],
@@ -163,6 +172,10 @@ export const FOUNDING_MEMBERS_GRID: Partner[] = (
     // them. Swept 14 to 24 side by side; past 18 the width clamps anyway.
     ["Certisyn", 18],
     ["Blocksee", 18],
+    // Square mark plus lowercase wordmark, 4.66:1. Swept 16 / 18 / 20 / 22
+    // beside Certisyn, Blocksee and Privy: 18 sets the x-height level with
+    // Blocksee (146px desktop); from 20 the width clamps at the cell (150px).
+    ["Primus", 18],
     // Row 2 (10)
     ["Privy", 16.9],
     ["AntSeed", 20],
