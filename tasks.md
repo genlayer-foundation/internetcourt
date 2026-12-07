@@ -4,6 +4,15 @@
 
 ## In Progress
 
+### Skill sync: the website serves the published skill, rebuilt on every skill change (2026-12-07)
+- Status: built on branch `feat/skill-sync` (ic-site worker), not pushed or deployed.
+- `frontend/scripts/sync-skill.mjs` runs in `prebuild` (and `predev --soft`): downloads `internet-court/internet-court-skill` @ `main` (override `INTERNET_COURT_SKILL_REPO` / `INTERNET_COURT_SKILL_REF`) and writes `SKILL.md` to `/skill.md` plus the whole tree (`/integrations/`, `/vendored/`, `/skills-lock.json`, README, LICENSE, NOTICE) into `public/`. Build fails loudly on any fetch problem. Generated files are gitignored; the hand-copied `public/skill.md` is deleted from git.
+- Middleware matcher skips the new paths (so `/vendored/**/LICENSE` is not locale-redirected).
+- `llms.txt`: judges presented as equal choices (GenLayer, Kleros, UMA, or any other), links the lock file. Site copy already listed judges equally.
+- "Founding Partners" / "Founding members" headings changed to "Participating Companies" in all 5 locales (MetaMask framing rule). Logos unchanged.
+- Trigger: Buró emits `.github/workflows/notify-website.yml` into the skill repo; on push to `main` (and daily) it POSTs the Vercel Deploy Hook in secret `WEBSITE_DEPLOY_HOOK_URL`.
+- OPEN for Ivan: create the Vercel Deploy Hook (which branch: staging or prod), add the secret to the skill repo, decide whether MetaMask/Nansen logos stay in the grid (ic-neutral recommends removing them).
+
 ### Blog cleanup: rewrite thin posts, finish the Future article, drop Launch Motion (2026-11-22)
 - Status: DONE, pushed to `feat/caniagent` and deployed to staging 2026-11-24 (not production). tsc clean; all posts 200 on a temporary dev server, `/blog/launch-video` 404, no `FILL ME` / `MISSING_MESSAGE` left.
 - Deleted `launch-video.mdx` in all 5 locales. `HOMEPAGE_POSTS` in `src/lib/blog.ts` now = agentic-commerce, press-release, use-cases, future.

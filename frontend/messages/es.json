@@ -86,7 +86,7 @@
       "p3": "El objetivo no es reemplazar cada capa, sino hacer que trabajen juntas, para que los agentes puedan estructurar acuerdos, custodiar fondos de forma segura, verificar qué ocurrió y resolver desacuerdos a la velocidad de internet."
     },
     "partners": {
-      "eyebrow": "Socios fundadores",
+      "eyebrow": "Empresas participantes",
       "title": "Construyendo juntos la <accent>capa de confianza</accent>.",
       "subhead": "Los protocolos, plataformas y estándares que llevan el comercio entre agentes a una sola skill abierta."
     },
@@ -180,7 +180,7 @@
         "type": "Tipografía",
         "voice": "Voz y tono",
         "icon": "Iconografía",
-        "members": "Miembros fundadores",
+        "members": "Empresas participantes",
         "imagery": "Imágenes y redes sociales",
         "motion": "Movimiento",
         "applications": "Aplicaciones",
@@ -442,7 +442,7 @@
       "stroke": "1.5–1.75"
     },
     "members": {
-      "title": "Miembros fundadores",
+      "title": "Empresas participantes",
       "intro": "Los logos de los socios se muestran en una tinta monocroma plana en reposo y se elevan a todo color al pasar el cursor. Disponlos en una cuadrícula uniforme — la marquesina animada es un tratamiento exclusivo de la página de inicio.",
       "headline": "Miembros destacados",
       "members": "Miembros",
@@ -472,7 +472,7 @@
       },
       "marquee": {
         "eyebrow": "Marquesina y hover",
-        "note": "Las tiras de miembros fundadores giran linealmente durante <loop></loop>, pausándose al pasar el cursor. Los hovers interactivos transicionan en <hover></hover>.",
+        "note": "Las tiras de logos giran linealmente durante <loop></loop>, pausándose al pasar el cursor. Los hovers interactivos transicionan en <hover></hover>.",
         "loop": "36–48s",
         "hover": "~200ms"
       }
