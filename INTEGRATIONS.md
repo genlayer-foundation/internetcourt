@@ -73,13 +73,13 @@ Monorepo. Four deployable/runnable units, each with a different external surface
 ### Vercel (deploy target)
 - **App**: `frontend`
 - **Direction**: write
-- **Transport**: HTTP REST via `vercel` CLI
-- **Auth**: `secrets.VERCEL_TOKEN`, scoped by `secrets.VERCEL_ORG_ID` and `secrets.VERCEL_PROJECT_ID`
-- **Endpoint**: Vercel API via `vercel pull` / `vercel build --prod` / `vercel deploy --prebuilt --prod`
-- **Cadence**: on push to `main`
-- **We consume**: nothing; write-only. Project link lives in the gitignored `.vercel/project.json` at the repo root with Root Directory = `frontend`
-- **Degrades**: CI job fails, no deploy. Note this workflow deploys straight to PRODUCTION on `main`, which contradicts the "always deploy to staging first" rule in `CLAUDE.md`
-- **Code**: `.github/workflows/deploy.yml:19`
+- **Transport**: Vercel Git integration (GitHub app on `genlayer-foundation/internetcourt`)
+- **Auth**: the Vercel GitHub app; no tokens in this repo
+- **Endpoint**: Vercel project `internetcourt` (Root Directory `frontend`, production branch `main`)
+- **Cadence**: every push. `main` builds PRODUCTION (internetcourt.org); other branches build previews. Also every call of a Deploy Hook (see Inbound)
+- **We consume**: nothing; write-only. Local CLI link lives in the gitignored `.vercel/project.json` at the repo root
+- **Degrades**: the Vercel build fails and the previous deployment keeps serving. A failed skill sync fails the build (see below), so production never ships without a skill
+- **Code**: none in this repo. The old `.github/workflows/deploy.yml` (CLI deploy to prod on push to `main`) was removed on 2026-12-07 because it duplicated every production build of the Git integration
 
 ### GitHub codeload: published skill package (build-time fetch)
 - **App**: `frontend`
@@ -231,7 +231,6 @@ Monorepo. Four deployable/runnable units, each with a different external surface
 | `contracts` | `OWNER_ADDRESS` | Contract owner at deploy | no | deployer address (`deploy-bridge.ts:38`, `deploy.ts:51`) |
 | `contracts` | `BRIDGE_RECEIVER_ADDRESS` | Receiver wired into the factory at deploy | no | deployer address (`deploy.ts:50`). Note the same var is REQUIRED by `bridge/service/scripts/diagnose-lz.ts:20`, which exits if it is unset |
 | `contracts` | `GENLAYER_PRIVATE_KEY` | Referenced by `gltest.config.yaml` for `testnet_asimov` | no | the whole `testnet_asimov` block is commented out |
-| CI | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | Vercel deploy from `main` | yes (for deploy) | GitHub repo secrets |
 
 Notes on this table:
 

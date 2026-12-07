@@ -67,6 +67,8 @@ vercel alias set <deployment-url> staging.internetcourt.org
 
 Default deploys are previews; aliasing the resulting deployment URL to `staging.internetcourt.org` is what makes it the live staging site. Production promotion (`vercel --prod`) requires explicit user confirmation.
 
+**`main` is the production branch.** Vercel's Git integration builds production from every push to `main`, so merging or pushing to `main` IS a production deploy: treat it like `vercel --prod`. The skill repo (`internet-court/internet-court-skill`) also rebuilds `main` through a Vercel Deploy Hook on every skill push and once a day, so `/skill.md` and the skill tree stay in sync without a code change here.
+
 ## Work Mode
 
 **The main Claude Code session is for orchestration ONLY.** Never do implementation work in the main session. Always spawn a team of sub-agents for actual work — research, coding, generation, file edits, image generation, etc. The main session ONLY reads/edits `tasks.md` and communicates with teammates. No file reads, no code edits, no bash commands beyond team coordination.
